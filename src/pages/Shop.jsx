@@ -1,11 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import useProducts from "../hooks/useProducts";
-// import useCartActions from "../hooks/useCartActions";
 import ProductCard from "../components/ShopComponents/ProductCard";
+import useCartActions from "../hooks/useCartActions";
 
 const Shop = () => {
     const [products] = useProducts();
-    // const { handleBuyNow, handleAddToCart } = useCartActions();
+    const { handleBuyNow, handleAddToCart } = useCartActions();
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-20">
@@ -31,8 +31,8 @@ const Shop = () => {
                     <ProductCard
                         key={product?._id}
                         product={product}
-                        // onBuyNow={handleBuyNow}
-                        // onAddToCart={handleAddToCart}
+                        onBuyNow={handleBuyNow}
+                        onAddToCart={handleAddToCart}
                     />
                 ))}
             </div>

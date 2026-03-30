@@ -2,15 +2,14 @@ import { FiShoppingBag, FiUser, FiGrid, FiLogOut } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
 import useAuth from "../hooks/useAuth";
 import useLogout from "../hooks/useLogOut";
-// import useCartCount from "../hooks/useCartCount";
+import useCartCount from "../hooks/useCartCount";
 
 const Navbar = () => {
     const { user } = useAuth();
     const userName = user?.displayName || "Tarek Zia";
     const handleLogout = useLogout();
 
-    // const { cartCount } = useCartCount();
-    const cartCount = 10;
+    const { cartCount } = useCartCount();
 
     const mainLinks = [
         { name: "Home", path: "/" },

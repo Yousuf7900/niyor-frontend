@@ -183,7 +183,7 @@ const ProductDetails = () => {
 
             setAdding(true);
 
-            const res = await axiosPublic.post("/api/cart", payload);
+            const res = await axiosPublic.post("/api/v1/cart", payload);
 
             return {
                 ok: true,
@@ -235,7 +235,8 @@ const ProductDetails = () => {
             return;
         }
 
-        navigate("/checkout?from=buynow");
+        // navigate("/checkout?from=buynow"); //previous one.
+        navigate("/cart"); //for now
     };
 
     // to here -> Careful about this.
